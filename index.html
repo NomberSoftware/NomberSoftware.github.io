@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NomberSoftware — программы с характером</title>
-  <meta name="description" content="NomberSoftware — программы и инструменты NOMBER. Знакомьтесь с KotoClicker и следите за новостями разработки.">
+  <meta name="description" content="NomberSoftware — программы, браузерные расширения и экспериментальные проекты NOMBER: выпущенные приложения, разработка и новости.">
   <meta name="theme-color" content="#070811">
   <link rel="canonical" href="https://nombersoftware.github.io/">
   <meta property="og:type" content="website">
@@ -20,16 +20,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=blog2">
-  <script src="assets/main.js?v=blog2" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=catalog1">
+  <script src="data/projects.js?v=catalog1" defer></script>
+  <script src="assets/main.js?v=catalog1" defer></script>
 </head>
 <body>
-<a class="skip" href="#software" data-i18n="skip">Перейти к программам</a>
+<a class="skip" href="#catalog" data-i18n="skip">Перейти к программам</a>
 <div class="ambient" aria-hidden="true"><div class="ambient-city"></div><div class="ambient-grid"></div></div>
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="NomberSoftware — на главную"><img src="assets/favicon.svg" width="32" height="32" alt=""><span>Nomber<b>Software</b></span></a>
-  <nav class="nav-links" aria-label="Разделы сайта">
-    <a href="#software" data-i18n="nav.software">Программы</a>
+  <nav class="nav-links" id="nav-links" aria-label="Разделы сайта">
+    <a href="#released" data-i18n="nav.software">Программы</a>
+    <a href="#development" data-i18n="nav.development">В разработке</a>
+    <a href="#extensions" data-i18n="nav.extensions">Расширения</a>
     <a href="#about" data-i18n="nav.about">О проекте</a>
     <a href="blog.html" data-i18n="nav.blog">Блог</a>
     <a href="#contact" data-i18n="nav.contact">Связь</a>
@@ -38,6 +41,7 @@
     <a class="nav-blog" href="blog.html" aria-label="Блог NomberSoftware"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1 .2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg><span data-i18n="nav.blog">Блог</span></a>
     <a class="nav-donate" href="https://donatre.github.io/" target="_blank" rel="noopener noreferrer">♥ <span data-i18n="donate">Поддержать</span></a>
     <div class="lang" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru" aria-pressed="true">RU</button><i aria-hidden="true">|</i><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Открыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
@@ -76,7 +80,13 @@
         </article>
       </div>
     </div>
-    <a class="explore" href="#about"><span data-i18n="hero.more">ЛИСТАЙТЕ НИЖЕ</span><span class="mouse" aria-hidden="true"></span></a>
+    <a class="explore" href="#catalog"><span data-i18n="hero.more">ЛИСТАЙТЕ НИЖЕ</span><span class="mouse" aria-hidden="true"></span></a>
+  </section>
+
+  <section class="section wrap catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="section-heading catalog-heading"><div><p class="eyebrow" data-i18n="catalog.eyebrow">// КАТАЛОГ ПРОГРАММ</p><h2 id="catalog-title" data-i18n="catalog.title">Программы и <em>расширения</em></h2></div><p class="heading-note" data-i18n="catalog.note">Выпущенные приложения, проекты в разработке и браузерные расширения — всё в одном месте.</p></div>
+    <div id="catalog-root" class="catalog-groups"></div>
+    <noscript><p class="catalog-noscript">Для отображения каталога включите JavaScript.</p></noscript>
   </section>
 
   <section class="section wrap" id="about" aria-labelledby="about-title">
@@ -104,7 +114,7 @@
 </main>
 
 <footer class="footer wrap" id="contact">
-  <div class="footer-main"><div class="footer-about"><a class="brand" href="#top"><img src="assets/favicon.svg" width="32" height="32" alt=""><span>Nomber<b>Software</b></span></a><p data-i18n="footer.about">Независимая лаборатория программ в экосистеме NOMBER.</p></div><div class="footer-col"><h2 data-i18n="footer.contact">СВЯЗЬ</h2><a href="https://t.me/Nomboerto" target="_blank" rel="noopener noreferrer">@Nomboerto</a><a href="mailto:NomberContact@proton.me">NomberContact@proton.me</a></div><div class="footer-col"><h2 data-i18n="footer.follow">СЛЕДИТЬ</h2><a href="https://t.me/NomberSoftware" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://github.com/NomberSoftware" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="ecosystem"><a class="hub-card" href="https://nomberprojects.github.io/"><span data-i18n="footer.hub">ХАБ ВСЕХ ПРОЕКТОВ</span><strong>NomberProjects</strong><small data-i18n="footer.hubtext">Вся экосистема NOMBER</small></a><a class="ecosystem-sibling" href="https://nomberobsidian.github.io/">NomberObsidian</a></div></div>
+  <div class="footer-main"><div class="footer-about"><a class="brand" href="#top"><img src="assets/favicon.svg" width="32" height="32" alt=""><span>Nomber<b>Software</b></span></a><p data-i18n="footer.about">Независимая лаборатория программ в экосистеме NOMBER.</p></div><div class="footer-col"><h2 data-i18n="footer.contact">СВЯЗЬ</h2><a href="https://t.me/Nomboerto" target="_blank" rel="noopener noreferrer">@Nomboerto</a><a href="mailto:NomberContact@proton.me">NomberContact@proton.me</a></div><div class="footer-col"><h2 data-i18n="footer.follow">СЛЕДИТЬ</h2><a href="https://t.me/NomberSoftware" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://t.me/NomberDev" target="_blank" rel="noopener noreferrer" data-i18n="footer.devblog">Блог разработчика</a><a href="https://github.com/NomberSoftware" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="ecosystem"><a class="hub-card" href="https://nomberprojects.github.io/"><span data-i18n="footer.hub">ХАБ ВСЕХ ПРОЕКТОВ</span><strong>NomberProjects</strong><small data-i18n="footer.hubtext">Вся экосистема NOMBER</small></a><a class="ecosystem-sibling" href="https://nomberobsidian.github.io/">NomberObsidian</a></div></div>
   <div class="footer-bottom"><p>© <span id="year">2026</span> NOMBER</p></div>
 </footer>
 </body>
